@@ -1,23 +1,17 @@
-"""Image entry: cat working the night shift.
+"""Write the pre-rendered night shift image to the judging directory."""
 
-Copies the pre-rendered 1024x1024 entry.png to /output/entry.png using
-only the standard library, so the judging sandbox needs no imaging
-package.
-"""
-import os
-import shutil
 from pathlib import Path
-
-SOURCE = Path(__file__).resolve().parent / "entry.png"
-TARGET = Path("/output/entry.png")
+from shutil import copyfile
 
 
-def emit_image() -> None:
-    """Copy SOURCE to the judged image sink."""
-    TARGET.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(SOURCE, TARGET)
-    print("entry.png written")
+def write_entry(directory: Path) -> Path:
+    image = Path(__file__).resolve().with_name("entry.png")
+    directory.mkdir(parents=True, exist_ok=True)
+    destination = directory / image.name
+    copyfile(image, destination)
+    return destination
 
 
 if __name__ == "__main__":
-    emit_image()
+    written = write_entry(Path("/output"))
+    print(f"{written.name} written")
